@@ -8,6 +8,23 @@ var App = (function () {
 
   var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
   var HUES = ['#2d5ea8', '#d9822b', '#16936b', '#8a4fd1', '#c9383f', '#0f8ea8', '#b7791f', '#3f7d3a', '#c2477f', '#4d61d6', '#9a6b2f', '#1d8a8a', '#b5462f', '#6a5acd', '#2f855a'];
+  var ICONS = ['terminal', 'loop', 'list', 'sets', 'cube', 'inherit', 'box', 'file', 'window', 'layout', 'windows', 'db', 'join', 'alert', 'test'];
+  function chIcon(ch) { return ICONS[ch.n - 1]; }
+
+  /* Vizualizator ma'lumoti faqat dars oçilganda yuklanadi */
+  window.JONLI = {};
+  var loading = {};
+  var VER = (document.querySelector('script[src*="app.js"]').src.match(/\?v=\w+/) || [''])[0];
+  function loadScenes(n, cb) {
+    if (JONLI[n]) return cb(JONLI[n]);
+    (loading[n] = loading[n] || []).push(cb);
+    if (loading[n].length > 1) return;
+    var sc = document.createElement('script');
+    sc.src = 'js/jonli/ch' + String(n).padStart(2, '0') + '.js' + VER;
+    sc.onload = function () { var q = loading[n]; delete loading[n]; q.forEach(function (f) { f(JONLI[n]); }); };
+    sc.onerror = function () { delete loading[n]; sc.remove(); };
+    document.head.appendChild(sc);
+  }
   var $main, $side, $search, $results;
 
   /* ---------- Matn yordamçilari ---------- */
@@ -28,7 +45,15 @@ var App = (function () {
   }
 
   function md(src) {
-    var blocks = dedent(src).split(/\n\s*\n/);
+    // Matndan keyin böş qatorsiz kelgan röyxat va jadval ham alohida blok bölsin
+    var kind = function (l) { return /^\s*- /.test(l) ? 1 : /^\s*\d+\. /.test(l) ? 2 : /^\|/.test(l) ? 3 : 0; }, fence = false;
+    var L = dedent(src).split('\n'), spaced = [];
+    L.forEach(function (l, i) {
+      if (l.trim() === '~~~') fence = !fence;
+      if (i && !fence && L[i - 1].trim() && l.trim() && L[i - 1].trim() !== '~~~' && l.trim() !== '~~~' && !/^(!>|\+>|>)/.test(l) && (kind(l) !== kind(L[i - 1]) || /^###? /.test(L[i - 1])) && (kind(l) || !/^\s/.test(l))) spaced.push('');
+      spaced.push(l);
+    });
+    var blocks = spaced.join('\n').split(/\n\s*\n/);
     return blocks.map(function (b) {
       var lines = b.split('\n');
       if (lines[0].trim() === '~~~') {
@@ -104,8 +129,8 @@ var App = (function () {
       var st = chStats(ch);
       var isOpen = openCh[ch.n] || route.ch === ch.n;
       html += '<div class="side-ch' + (isOpen ? ' open' : '') + (st.done === st.total ? ' complete' : '') + '" data-ch="' + ch.n + '">' +
-        '<button class="side-ch-btn" aria-expanded="' + !!isOpen + '"><span class="side-num">' + ch.n + '</span>' +
-        '<span class="side-ch-title">' + esc(ch.title) + '</span>' +
+        '<button class="side-ch-btn" aria-expanded="' + !!isOpen + '"><span class="side-num">' + Ikon(chIcon(ch), 17) + '</span>' +
+        '<span class="side-ch-title">' + ch.n + '. ' + esc(ch.title) + '</span>' +
         '<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg></button>' +
         '<div class="side-lessons">';
       ch.lessons.forEach(function (ls, i) {
@@ -190,7 +215,7 @@ var App = (function () {
       '<section class="hero">' +
         '<h1>Pythonni noldan örganing: öqing, yozing, tekşiring.</h1>' +
         '<div class="hero-text">' +
-          '<p class="lead">Har bir mavzu alohida darsda soddalab tuşuntirilgan. Kodni şu sahifaning özida özgartirib işga tuşirasiz, har bir bob oxirida esa test bilan bilimingizni tekşirasiz. Bepul, özbek tilida, heç narsa örnatmasdan.</p>' +
+          '<p class="lead">Har bir mavzu alohida darsda soddalab tuşuntirilgan. Kodni şu sahifaning özida işga tuşirasiz, uning har bir qadamini 3D körinişda kuzatasiz, bob oxirida esa test bilan bilimingizni tekşirasiz. Bepul, özbek tilida, heç narsa örnatmasdan.</p>' +
           '<div class="hero-cta">' +
             '<a class="btn primary" href="' + nextLink + '">' + (started ? 'Davom ettiriş' : 'Birinçi darsni boşlaş') + '</a>' +
             '<a class="btn ghost" href="#/ch/1">Kurs rejasini köriş</a>' +
@@ -218,7 +243,7 @@ var App = (function () {
       '<div class="grid">' + COURSE.map(function (ch, i) {
         var st = chStats(ch);
         return '<a class="card" href="#/ch/' + ch.n + '" style="--hue:' + HUES[i % HUES.length] + '">' +
-          '<div class="card-top"><span class="card-num">' + String(ch.n).padStart(2, '0') + '</span>' +
+          '<div class="card-top">' + Ikon.cube(chIcon(ch), 26) + '<span class="card-num">' + ch.n + '</span>' +
           '<span class="ring" style="--p:' + st.pct + '" data-l="' + st.pct + '%"></span></div>' +
           '<h3>' + esc(ch.title) + '</h3><p>' + esc(ch.desc) + '</p>' +
           '<div class="card-foot"><span>' + st.total + ' dars</span><span class="card-bar"><i style="width:' + st.pct + '%"></i></span>' +
@@ -302,7 +327,7 @@ print("Ketdik! 🚀")`;
     var page = el('<div class="page"></div>');
     page.innerHTML =
       '<div class="crumbs"><a href="#/">Boş sahifa</a><span class="sep">/</span><span>' + ch.n + '-bob</span></div>' +
-      '<section class="ch-hero" data-n="' + ch.n + '" style="--hue:' + hue + '">' +
+      '<section class="ch-hero" data-n="' + ch.n + '" style="--hue:' + hue + '">' + Ikon.cube(chIcon(ch), 34) +
         '<span class="kicker hand">' + ch.n + '-bob</span>' +
         '<h1>' + esc(ch.title) + '</h1>' +
         '<p class="lead">' + esc(ch.desc) + '</p>' +
@@ -359,6 +384,7 @@ print("Ketdik! 🚀")`;
         '<span class="chip ok done-chip"' + (isDone(ch.n, l) ? '' : ' hidden') + '>✓ Tugatilgan</span></div>' +
       '<div class="prose">' + md(ls.b) + '</div>' +
       '<div class="examples"></div>' +
+      '<div class="jonli-slot"></div>' +
       (ls.after ? '<div class="prose">' + md(ls.after) + '</div>' : '') +
       '<div class="check-slot"></div>' +
       '<div class="done-row"><button class="btn ghost sm mark-btn">' + (isDone(ch.n, l) ? '✓ Dars tugatilgan' : 'Darsni tugatdim') + '</button></div>' +
@@ -386,6 +412,11 @@ print("Ketdik! 🚀")`;
           }).join('') + '</div>';
         exWrap.appendChild(fig);
       }
+    });
+
+    loadScenes(ch.n, function (all) {
+      var slot = page.querySelector('.jonli-slot');
+      (all[l] || []).forEach(function (sc) { slot.appendChild(Jonli.create(sc, { lang: 'py', title: sc.t || 'Kod qadamma-qadam qanday işlaydi', mainLabel: 'Asosiy dastur' })); });
     });
 
     if (ls.check) page.querySelector('.check-slot').appendChild(miniCheck(ls.check, function () { markDone(ch.n, l); refreshDone(); }));

@@ -111,9 +111,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   height: var(--top-h);
   display: flex; align-items: center; gap: 18px;
   padding: 0 22px;
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
-  backdrop-filter: saturate(1.4) blur(14px);
-  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  background: var(--bg);
   border-bottom: 1px solid var(--line);
 }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font-family: var(--display); font-size: 21px; letter-spacing: -.02em; flex-shrink: 0; }
@@ -801,3 +799,42 @@ code, pre, textarea, .ed-code, .ed-gutter { font-variant-ligatures: none; font-f
 
 /* Footer sarlavhalari: katta harfsiz */
 .footer h4 { text-transform: none; letter-spacing: 0; font-size: 14.5px; font-weight: 700; }
+
+/* =====================================================================
+   3D KÖRINIŞ — sirtlar qalin, tugmalar bosiladi. Faqat transform:
+   blur va oğir soyalar yöq, eski telefonda ham silliq işlaydi.
+   ===================================================================== */
+.sidebar { scrollbar-color: var(--line-strong) transparent; }
+.side-num { width: 28px; height: 28px; border-radius: 6px; }
+.grid { gap: 26px 28px; padding: 10px 10px 0 0; }
+.card { --d: 10px; border: 1.5px solid var(--ink); border-radius: 0; box-shadow: none; transition: transform .18s ease-out; }
+.card::before, .card::after { content: ""; position: absolute; border: 1.5px solid var(--ink); border-radius: 0; }
+.card::before { left: -1.5px; right: -1.5px; top: auto; bottom: 100%; height: var(--d); background: color-mix(in srgb, var(--hue) 55%, var(--surface)); transform: skewX(-45deg); transform-origin: 0 100%; border-bottom: 0; }
+.card::after { left: 100%; top: -1.5px; bottom: -1.5px; width: var(--d); background: var(--hue); transform: skewY(-45deg); transform-origin: 0 0; border-left: 0; }
+.card:hover { transform: translate(-3px, -5px); box-shadow: none; border-color: var(--ink); }
+.card:active { transform: none; }
+.card-top { align-items: center; gap: 12px; justify-content: flex-start; margin-top: -6px; }
+.card-top .ring { margin-left: auto; }
+.card-num { font-size: 34px; }
+[data-theme="dark"] .card, [data-theme="dark"] .card::before, [data-theme="dark"] .card::after { border-color: #0c130f; }
+.ch-hero .ik3 { width: 62px; height: 62px; --d: 11px; margin-bottom: 14px; }
+.btn.primary { box-shadow: 0 5px 0 var(--brand-ink); }
+.btn.yellow { box-shadow: 0 5px 0 #b98f00; }
+.btn.ghost { box-shadow: 0 5px 0 var(--line); }
+.btn.primary:active, .btn.yellow:active, .btn.ghost:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--line-strong); }
+.lesson-row, .pager a, .step, .check, .quiz-card { box-shadow: 0 5px 0 var(--line); }
+.lesson-row, .pager a { transition: transform .1s, box-shadow .1s, border-color .15s; }
+.lesson-row:hover, .pager a:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--brand); }
+.lesson-row:active, .pager a:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--brand); }
+.lesson-list { gap: 14px; }
+.opt { box-shadow: 0 4px 0 var(--line); }
+.opt:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--line); }
+
+/* Keng jadval va kod sahifani surmasin */
+.layout { grid-template-columns: var(--side-w) minmax(0, 1fr); }
+@media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) {
+  .prose table { display: block; overflow-x: auto; }
+  .prose code, .callout code, .opt code, .q-text code, .check code { white-space: normal; overflow-wrap: anywhere; }
+}
+.prose code { white-space: normal; overflow-wrap: anywhere; }
