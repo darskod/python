@@ -838,3 +838,4 @@ code, pre, textarea, .ed-code, .ed-gutter { font-variant-ligatures: none; font-f
   .prose code, .callout code, .opt code, .q-text code, .check code { white-space: normal; overflow-wrap: anywhere; }
 }
 .prose code { white-space: normal; overflow-wrap: anywhere; }
+[data-theme="dark"] { color-scheme: dark; }
