@@ -243,9 +243,9 @@ print("Ketdik! 🚀")`;
 
   // Boşqa darsliklar (footer kartalari)
   var SISTERS = [
-    { url: 'https://kiut-programming.netlify.app/', mark: 'C++', color: '#6d4bc2', title: 'Programming I (C &amp; C++)', sub: '21 modul, onlayn kompilyator va Quiz Arena' },
-    { url: 'https://dsa-learnvisualizer.netlify.app/', mark: 'DS', color: '#17895c', title: 'Data Structures &amp; Algorithms', sub: 'Tuzilmalar va algoritmlarning interaktiv vizualizatsiyasi' },
-    { url: 'https://khumoyunsaydullayev.github.io/ingliz-tili/', mark: 'En', color: '#a3195b', title: 'Ingliz tili, A1–B1', sub: 'Grammatika, luğat, talaffuz va kundalik maşqlar' }
+    { url: 'https://darskod.github.io/c/', mark: 'C++', color: '#6d4bc2', title: 'Programming I (C &amp; C++)', sub: '21 modul, onlayn kompilyator va Quiz Arena' },
+    { url: 'https://darskod.github.io/ds/', mark: 'DS', color: '#17895c', title: 'Data Structures &amp; Algorithms', sub: 'Tuzilmalar va algoritmlarning interaktiv vizualizatsiyasi' },
+    { url: 'https://darskod.github.io/ingliz/', mark: 'En', color: '#a3195b', title: 'Ingliz tili, A1–B1', sub: 'Grammatika, luğat, talaffuz va kundalik maşqlar' }
   ];
 
   var CONTACTS = [
@@ -290,7 +290,7 @@ print("Ketdik! 🚀")`;
         '</div>' +
       '</div>' +
       '<div class="ft-bottom"><span>© 2026 Khumoyun Saydullayev · Kimyo International University in Tashkent</span>' +
-      '<span>Natijalaringiz faqat şu brauzerda saqlanadi</span></div>' +
+      '<span>Natijalaringiz faqat şu brauzerda saqlanadi · <a href="https://darskod.github.io/">darskod.github.io</a></span></div>' +
       '</footer>';
   }
 
