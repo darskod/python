@@ -270,7 +270,7 @@ print("Ketdik! 🚀")`;
   var SISTERS = [
     { url: 'https://darskod.github.io/c/', mark: 'C++', color: '#6d4bc2', title: 'Programming I (C &amp; C++)', sub: '21 modul, onlayn kompilyator va Quiz Arena' },
     { url: 'https://darskod.github.io/ds/', mark: 'DS', color: '#17895c', title: 'Data Structures &amp; Algorithms', sub: 'Tuzilmalar va algoritmlarning interaktiv vizualizatsiyasi' },
-    { url: 'https://darskod.github.io/ingliz/', mark: 'En', color: '#a3195b', title: 'Ingliz tili, A1–B1', sub: 'Grammatika, luğat, talaffuz va kundalik maşqlar' }
+    { url: 'https://darskod.github.io/ingliz/', mark: 'En', color: '#a3195b', title: 'Ingliz tili, A1–B2', sub: 'Grammatika, luğat, talaffuz va kundalik maşqlar' }
   ];
 
   var CONTACTS = [
